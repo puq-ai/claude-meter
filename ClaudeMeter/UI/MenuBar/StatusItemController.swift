@@ -244,8 +244,7 @@ class StatusItemController: NSObject {
         if popover.isShown {
             popover.performClose(sender)
         } else {
-            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-            popover.contentViewController?.view.window?.makeKey()
+            present(popover, from: button)
 
             // Only refresh if data is stale, and not on top of a fetch already running:
             // an explicit refresh would queue a second one behind it.
@@ -266,8 +265,20 @@ class StatusItemController: NSObject {
               let button = statusItem.button,
               !popover.isShown else { return }
 
+        present(popover, from: button)
+    }
+
+    /// Shows the popover as the key window with nothing focused. With macOS "Keyboard
+    /// navigation" on, a window becoming key focuses its first focusable view - the refresh
+    /// button - so every open drew a focus ring on it.
+    private func present(_ popover: NSPopover, from button: NSStatusBarButton) {
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-        popover.contentViewController?.view.window?.makeKey()
+        guard let window = popover.contentViewController?.view.window else { return }
+        window.makeKey()
+        // With the window itself as first responder, Tab moves to `initialFirstResponder`:
+        // without one, keyboard navigation could no longer reach the popover's controls.
+        window.initialFirstResponder = popover.contentViewController?.view
+        window.makeFirstResponder(nil)
     }
 
     func hidePopover() {
