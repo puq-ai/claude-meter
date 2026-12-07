@@ -304,7 +304,8 @@ struct PopoverView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if appState.authState.needsAttention {
-                    Button("Reconnect") {
+                    // "Reconnect" only means something to someone who connected claude.ai before.
+                    Button(appState.isWebSessionConfigured ? "Reconnect" : "Connect claude.ai") {
                         WebLoginController.shared.present { outcome in
                             guard case .signedIn(let sessionKey, let organizations) = outcome,
                                   let organization = organizations.preferredForUsage else { return }

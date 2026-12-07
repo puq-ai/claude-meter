@@ -244,6 +244,23 @@ final class UsageManagerFallbackTests: XCTestCase {
         XCTAssertFalse(sut.authState.needsAttention, "data is flowing; nothing to nag about")
     }
 
+    /// The everyday case on a Mac where Claude Code isn't opened: its token lapses after a few
+    /// hours and only Claude Code renews it. A connected claude.ai session must carry the app
+    /// with no error and nothing asking for attention.
+    func testExpiredClaudeCodeToken_ClaudeAISessionServesSilently() async {
+        configureFallback()
+        mockKeychainService.stubbedCredentials = TestData.makeExpiredCredentials()
+        mockAPIService.stubbedError = APIError.unauthorized
+
+        await sut.fetchUsage()
+
+        XCTAssertEqual(servedUsage, fallbackUsage)
+        XCTAssertEqual(sut.dataSource, .webFallback)
+        XCTAssertNil(sut.error)
+        XCTAssertEqual(sut.authState, .webOnly)
+        XCTAssertFalse(sut.authState.needsAttention)
+    }
+
     func testAuthState_CLIAuthenticatedOnSuccess() async {
         configurePrimary()
 

@@ -48,7 +48,7 @@ enum AppError: Error, LocalizedError, Equatable {
         case .invalidCredentials:
             return "Invalid credentials. Please re-authenticate with Claude Code."
         case .credentialsExpired:
-            return "Your credentials have expired. Please re-authenticate."
+            return "Claude Code's sign-in has expired. Opening Claude Code renews it."
         case .authenticationFailed(let message):
             return "Authentication failed: \(message)"
         case .webSessionExpired:
@@ -94,8 +94,11 @@ enum AppError: Error, LocalizedError, Equatable {
 
     var recoverySuggestion: String? {
         switch self {
-        case .noCredentials, .invalidCredentials, .credentialsExpired:
+        case .noCredentials, .invalidCredentials:
             return "Run 'claude auth login' in Terminal to authenticate."
+        case .credentialsExpired:
+            // Not `claude auth login`: the CLI renews an expired token by itself.
+            return "Open Claude Code, or connect claude.ai to keep usage updating without it."
         case .webSessionExpired:
             return "Sign in to claude.ai again from the popover or Settings."
         case .networkUnavailable:
