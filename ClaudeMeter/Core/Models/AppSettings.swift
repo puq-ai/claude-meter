@@ -47,9 +47,6 @@ struct AppSettings: Codable, Equatable {
     // Polling
     var refreshInterval: Int = Constants.Settings.defaultRefreshInterval
 
-    // Startup
-    var launchAtLogin: Bool = false
-
     // Notifications
     var notifyAt: [Int] = Constants.Settings.defaultNotifyThresholds
     var notificationsEnabled: Bool = true
@@ -73,7 +70,6 @@ struct AppSettings: Codable, Equatable {
         case showBreakdown
         case showExtraUsage
         case refreshInterval
-        case launchAtLogin
         case notifyAt
         case notificationsEnabled
         case webSessionKey
@@ -91,7 +87,6 @@ struct AppSettings: Codable, Equatable {
         try container.encode(showBreakdown, forKey: .showBreakdown)
         try container.encode(showExtraUsage, forKey: .showExtraUsage)
         try container.encode(refreshInterval, forKey: .refreshInterval)
-        try container.encode(launchAtLogin, forKey: .launchAtLogin)
         try container.encode(notifyAt, forKey: .notifyAt)
         try container.encode(notificationsEnabled, forKey: .notificationsEnabled)
         try container.encode(webOrganizationId, forKey: .webOrganizationId)
@@ -113,7 +108,6 @@ struct AppSettings: Codable, Equatable {
         showBreakdown = try container.decodeIfPresent(Bool.self, forKey: .showBreakdown) ?? defaults.showBreakdown
         showExtraUsage = try container.decodeIfPresent(Bool.self, forKey: .showExtraUsage) ?? defaults.showExtraUsage
         refreshInterval = try container.decodeIfPresent(Int.self, forKey: .refreshInterval) ?? defaults.refreshInterval
-        launchAtLogin = try container.decodeIfPresent(Bool.self, forKey: .launchAtLogin) ?? defaults.launchAtLogin
         notifyAt = try container.decodeIfPresent([Int].self, forKey: .notifyAt) ?? defaults.notifyAt
         notificationsEnabled = try container.decodeIfPresent(Bool.self, forKey: .notificationsEnabled) ?? defaults.notificationsEnabled
         webOrganizationId = try container.decodeIfPresent(String.self, forKey: .webOrganizationId) ?? defaults.webOrganizationId

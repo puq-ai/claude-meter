@@ -12,6 +12,9 @@ import ServiceManagement
 // MARK: - General Settings
 struct GeneralSettingsView: View {
     @ObservedObject var appState: AppState
+    /// Read from macOS, which owns this state. A stored copy drifted from it - "on" with nothing
+    /// registered - and turning it off then failed on the missing registration and snapped back.
+    @State private var launchAtLogin = Self.isLaunchAtLoginEnabled
     @State private var launchAtLoginError: String?
 
     var body: some View {
@@ -19,15 +22,13 @@ struct GeneralSettingsView: View {
             Form {
                 Section {
                     Toggle("Launch at Login", isOn: Binding(
-                        get: { appState.settings.launchAtLogin },
-                        set: { newValue in
-                            appState.settings.launchAtLogin = newValue
-                            toggleLaunchAtLogin(newValue)
-                        }
+                        get: { launchAtLogin },
+                        set: { setLaunchAtLogin($0) }
                     ))
                     .help("Automatically start ClaudeMeter when you log in.")
                     .accessibilityLabel("Launch at Login")
                     .accessibilityHint("When enabled, ClaudeMeter will start automatically when you log in")
+                    .onAppear { launchAtLogin = Self.isLaunchAtLoginEnabled }
 
                     if let error = launchAtLoginError {
                         Text(error)
@@ -208,19 +209,27 @@ struct GeneralSettingsView: View {
         }
     }
 
-    private func toggleLaunchAtLogin(_ enabled: Bool) {
+    private static var isLaunchAtLoginEnabled: Bool {
+        SMAppService.mainApp.status == .enabled
+    }
+
+    private func setLaunchAtLogin(_ enabled: Bool) {
         launchAtLoginError = nil
+        let service = SMAppService.mainApp
         do {
             if enabled {
-                try SMAppService.mainApp.register()
-            } else {
-                try SMAppService.mainApp.unregister()
+                try service.register()
+            } else if service.status == .enabled || service.status == .requiresApproval {
+                // Unregistering what isn't registered throws, so only undo a real registration.
+                try service.unregister()
             }
         } catch {
             launchAtLoginError = "Failed to update: \(error.localizedDescription)"
-            // Revert the setting on failure
-            appState.settings.launchAtLogin = !enabled
         }
+        if enabled, service.status == .requiresApproval {
+            launchAtLoginError = "Allow ClaudeMeter in System Settings → General → Login Items."
+        }
+        launchAtLogin = Self.isLaunchAtLoginEnabled
     }
 
     private func updateDockVisibility(_ showInDock: Bool) {

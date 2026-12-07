@@ -227,7 +227,6 @@ final class AppSettingsTests: XCTestCase {
 
         XCTAssertEqual(settings.displayMode, .compact)
         XCTAssertEqual(settings.refreshInterval, 30)
-        XCTAssertFalse(settings.launchAtLogin)
         XCTAssertTrue(settings.notificationsEnabled)
         XCTAssertEqual(settings.notifyAt, [75, 90, 95])
     }
@@ -237,7 +236,6 @@ final class AppSettingsTests: XCTestCase {
         var settings = AppSettings()
         settings.displayMode = .detailed
         settings.refreshInterval = 120
-        settings.launchAtLogin = true
         settings.notifyAt = [80, 90]
 
         // When
@@ -247,13 +245,12 @@ final class AppSettingsTests: XCTestCase {
         // Then
         XCTAssertEqual(decoded.displayMode, .detailed)
         XCTAssertEqual(decoded.refreshInterval, 120)
-        XCTAssertTrue(decoded.launchAtLogin)
         XCTAssertEqual(decoded.notifyAt, [80, 90])
     }
 
     func testSettings_DecodingLegacyToggleKeys_IgnoresThemAndUsesDefaults() throws {
-        // Given - payload saved before the `limits` migration: it still carries the old
-        // per-model toggles, which no longer exist on AppSettings.
+        // Given - payload saved by an older version: it still carries keys AppSettings no longer
+        // has - the per-model toggles replaced by `limits`, and `launchAtLogin`, now read from macOS.
         let json = """
         {
             "displayMode": "Detailed",
@@ -280,7 +277,6 @@ final class AppSettingsTests: XCTestCase {
         XCTAssertTrue(decoded.showInDock)
         XCTAssertTrue(decoded.showExtraUsage)
         XCTAssertEqual(decoded.refreshInterval, 45)
-        XCTAssertTrue(decoded.launchAtLogin)
         XCTAssertEqual(decoded.notifyAt, [80, 90])
         XCTAssertFalse(decoded.notificationsEnabled)
         XCTAssertEqual(decoded.webOrganizationId, "org")
