@@ -1,120 +1,120 @@
-# ClaudeMeter
-
-A macOS menu bar utility that shows your Claude usage limits — the 5-hour session, the 7-day window, and per-model limits — at a glance, with alerts before you hit them.
+<p align="center">
+  <b>English</b> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.pt-BR.md">Português</a>
+</p>
 
 <p align="center">
-  <img src="screenshot.png" alt="Light Mode" width="45%" />
-  <img src="screenshot-2.png" alt="Dark Mode" width="45%" />
+  <img src=".github/assets/banner/banner-en.svg" alt="ClaudeMeter: your Claude usage limits, live in the menu bar." width="830">
+</p>
+
+<p align="center">
+  <a href="https://github.com/puq-ai/claude-meter/releases/latest"><img src="https://img.shields.io/github/v/release/puq-ai/claude-meter?label=release&color=34C759" alt="Latest release"></a>
+  <a href="https://github.com/puq-ai/claude-meter/releases"><img src="https://img.shields.io/github/downloads/puq-ai/claude-meter/total?color=34C759" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-141413?logo=apple" alt="macOS 14+">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/puq-ai/claude-meter?color=141413" alt="MIT license"></a>
+</p>
+
+ClaudeMeter is a small macOS menu bar app that shows your Claude usage limits (the 5-hour session, the 7-day window and per-model weekly limits) and warns you before you hit them.
+
+<p align="center">
+  <a href="https://github.com/puq-ai/claude-meter/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/download/download-en-dark.svg"><img src=".github/assets/download/download-en-light.svg" alt="Download for macOS" height="48"></picture></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/hero-dark.png">
+    <img src=".github/assets/screenshots/hero-light.png" alt="ClaudeMeter open under the menu bar, showing the 5-hour and 7-day limits with reset countdowns and the 7-day breakdown" width="830">
+  </picture>
 </p>
 
 ## Features
 
-- **Every limit the server reports**: 5-hour and 7-day windows plus per-model weekly limits, each with its reset countdown
-- **Menu bar widget**: Current 5-hour usage (7-day on plans without a 5-hour window) as a ring, ring + percentage, or `5h | 7d` text
-- **Usage breakdown**: What is consuming your 7-day limit (Claude Code, chats, Cowork), and extra usage spend
-- **Notifications**: Alerts at 75%, 90% and 95% per limit, plus a notice when a limit resets
-- **claude.ai fallback**: Sign in to claude.ai inside the app (or paste a session key) and usage keeps updating when the Claude Code API is rate limited or unavailable — or when you don't use the CLI at all
-- **Smart polling**: Polls faster as a limit gets close, refreshes right after a reset, honours rate limits, and recovers after sleep or going offline
-- **Offline caching**: Shows the last known usage when nothing can be fetched
-- **Native macOS**: SwiftUI, no Electron, credentials stay in your Keychain
+- **Every limit in one place:** the 5-hour session, the 7-day window and per-model weekly limits such as Opus, each with a countdown to its reset.
+- **7-day breakdown** of how your weekly usage splits between Claude Code and everything else, plus an optional card for extra usage.
+- **Color at a glance:** green below 50%, yellow up to 75%, orange up to 90%, red above.
+- **Notifications** at 75%, 90% and 95%, and when a limit resets.
+- **Faster updates near a limit**, and a fresh reading right after each reset.
+- **No CLI required:** sign in with claude.ai if you don't use Claude Code.
+- **Light, dark or system theme**, an optional Dock icon and launch at login.
 
-## Requirements
+### Menu bar
 
-- macOS 14.0 (Sonoma) or later
-- Xcode 15.0+ (for building from source)
-- Claude Code CLI authenticated (`claude auth login`)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshots/menubar-modes-dark.png">
+    <img src=".github/assets/screenshots/menubar-modes-light.png" alt="Menu bar styles: Icon Only shows a usage ring, Compact adds the percentage, Detailed shows 5h: 38% | 7d: 57%" width="830">
+  </picture>
+</p>
 
-## Installation
+The ring follows the 5-hour limit, or the 7-day limit on plans without one. A warning triangle means ClaudeMeter needs you to sign in again.
 
-### Download Release
+## Install
 
-1. Download `ClaudeMeter-<version>.dmg` from the [Releases](https://github.com/puq-ai/claude-meter/releases) page
-2. Open the DMG and drag `ClaudeMeter.app` to Applications
-3. Launch the app; it appears in the menu bar
+1. Download `ClaudeMeter-<version>.dmg` from [Releases](https://github.com/puq-ai/claude-meter/releases/latest).
+2. Open it and drag **ClaudeMeter** into **Applications**.
+3. The app isn't notarized, so macOS blocks the first launch. Right-click the app and choose **Open**, or click **Open Anyway** in **System Settings → Privacy & Security**.
 
-### Build from Source
+Requires macOS 14 Sonoma or later, on Apple silicon or Intel.
 
-```bash
-# Clone the repository
+## Connect your account
+
+ClaudeMeter reads your usage through either of these. With both set up, it uses Claude Code first and falls back to claude.ai.
+
+**Claude Code CLI (recommended).** If you use [Claude Code](https://code.claude.com/docs/en/overview), sign in once with `claude auth login`. ClaudeMeter picks up that sign-in from your Keychain.
+
+**claude.ai.** Click **Sign in with claude.ai** on the first screen and log in. ClaudeMeter keeps the session in its own Keychain item.
+
+## Settings
+
+| Tab           | Options                                                                                                                                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| General       | Launch at Login, Show Model Limits, Show Usage Breakdown, Show Extra Usage, Show in Dock, Refresh Interval (30 seconds to 5 minutes), claude.ai Fallback |
+| Appearance    | Display Mode (Icon Only, Compact, Detailed), Theme (Auto, Light, Dark)                                                                                   |
+| Notifications | Enable Notifications, plus a switch for each alert: 75%, 90%, 95%                                                                                        |
+
+## Privacy
+
+ClaudeMeter has no analytics or telemetry. It only talks to Anthropic: `api.anthropic.com` with your Claude Code sign-in, and `claude.ai` for the fallback. It reads the Claude Code credential without ever changing it, and keeps a claude.ai session in your Keychain.
+
+## Troubleshooting
+
+**“Claude Code's sign-in has expired.”** Open Claude Code once; it renews the sign-in by itself. Or connect claude.ai to keep usage updating without it.
+
+**A passkey won't finish the claude.ai sign-in.** Passkeys don't work in an embedded window. Sign in with email instead, or paste your `sessionKey` cookie under **Settings → General → claude.ai Fallback**.
+
+## Build from source
+
+Requires Xcode 15 or later.
+
+```sh
 git clone https://github.com/puq-ai/claude-meter.git
 cd claude-meter
-
-# Build the app
-xcodebuild -scheme ClaudeMeter -configuration Release build
-
-# Or open in Xcode
 open ClaudeMeter.xcodeproj
+
+# Tests
+xcodebuild test -project ClaudeMeter.xcodeproj -scheme ClaudeMeter -destination 'platform=macOS'
+
+# DMG (needs: pip install dmgbuild)
+./scripts/create-dmg.sh X.Y.Z
 ```
 
-To build a release DMG: `./scripts/create-dmg.sh 1.4.1`
+To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Configuration
+## Built by puq.ai
 
-ClaudeMeter reads the credentials the Claude Code CLI stores in your Keychain. Sign in once:
+<p>
+  <a href="https://puq.ai"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/brand/built-by-puq-ai-dark.svg"><img src=".github/assets/brand/built-by-puq-ai-light.svg" alt="puq.ai" height="32"></picture></a><a href="https://puq.sh"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/brand/built-by-puq-code-dark.svg"><img src=".github/assets/brand/built-by-puq-code-light.svg" alt="puq code" height="32"></picture></a>
+</p>
 
-```bash
-claude auth login
-```
-
-ClaudeMeter picks the session up automatically — no restart needed. With no CLI credentials, the popover offers both options: **Sign in with claude.ai** or **Use the Claude Code CLI**.
-
-### claude.ai Fallback
-
-Optional. In **Settings → General → claude.ai Fallback**, choose **Sign In…** to sign in to claude.ai in an app window. The session is stored in your Keychain and used whenever the Claude Code API can't be reached.
-
-If the in-app sign-in doesn't work (passkeys and some identity providers refuse embedded web views), sign in to claude.ai in your browser, copy the `sessionKey` cookie, and paste it under **Enter a session key manually**. The organization is found for you.
-
-### Settings
-
-Open settings with the gear icon in the popover:
-
-- **General**: Launch at login, model limits / usage breakdown / extra usage visibility, Dock icon, refresh interval (30 s – 5 min), claude.ai fallback
-- **Appearance**: Menu bar display (Icon Only / Compact / Detailed), color scheme (Auto / Light / Dark)
-- **Notifications**: Enable alerts, choose the 75% / 90% / 95% thresholds
-- **About**: Version information
-
-## Architecture
-
-```
-ClaudeMeter/
-├── App/                         # App entry point, AppDelegate, AppState
-├── Core/
-│   ├── Constants.swift          # Centralized configuration
-│   ├── Protocols/               # Service abstractions
-│   ├── Models/                  # Data models
-│   ├── Services/                # API, Keychain, Notifications
-│   └── Managers/                # Usage, polling, cache
-├── UI/
-│   ├── Auth/                    # Connect screen, claude.ai sign-in
-│   ├── MenuBar/                 # Status bar item
-│   ├── Popover/                 # Main UI views
-│   ├── Settings/                # Settings views
-│   └── Components/              # Reusable components
-└── Extensions/                  # Swift extensions
-```
-
-### Key Components
-
-- **APIService**: Claude Code usage API and the claude.ai fallback, with retry on server and network errors
-- **KeychainService**: Reads the Claude Code CLI credentials; stores the claude.ai session
-- **UsageManager**: Fetches usage, falls back to claude.ai or the cache, and tracks auth state
-- **PollingManager**: Adaptive polling, rate-limit cooldown, circuit breaker, sleep/wake and network recovery
-- **NotificationService**: Threshold and limit-reset alerts, deduplicated per limit
-- **CacheManager**: Offline caching of usage data
-
-## Contributing
-
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+ClaudeMeter is made by [puq.ai](https://puq.ai), AI-powered workflows for everyday operations. We also make [puq code](https://puq.sh), a coding agent that lives in your terminal.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Built for use with [Claude Code](https://claude.ai/claude-code)
-- Powered by the Anthropic API
-
----
-
-**Developed by ali@[puq.ai](https://puq.ai)**
+[MIT](LICENSE). ClaudeMeter is an independent project, not affiliated with or endorsed by Anthropic.
