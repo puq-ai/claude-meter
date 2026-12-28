@@ -81,7 +81,7 @@ ClaudeMeter liest deine Nutzung über eine dieser Möglichkeiten. Sind beide ein
 
 ## Datenschutz
 
-ClaudeMeter hat keine Analyse und keine Telemetrie. Es spricht nur mit Anthropic: mit `api.anthropic.com` über deine Claude-Code-Anmeldung und mit `claude.ai` als Rückfall. Die Claude-Code-Anmeldedaten werden nur gelesen, nie verändert; eine claude.ai-Sitzung liegt in deinem Schlüsselbund.
+ClaudeMeter hat keine Analyse und keine Telemetrie. Es spricht nur mit Anthropic: mit `api.anthropic.com` über deine Claude-Code-Anmeldung und mit `claude.ai` als Rückfall. Die Claude-Code-Anmeldedaten sowie die Limit-Resets und vorübergehenden Limit-Änderungen, die Claude Code in `~/.claude.json` speichert, werden nur gelesen, nie verändert; eine claude.ai-Sitzung liegt in deinem Schlüsselbund.
 
 ## Fehlerbehebung
 

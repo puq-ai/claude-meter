@@ -20,6 +20,8 @@
 		MOD005 /* TokenUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC040; };
 		MOD007 /* SubscriptionType.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC042; };
 		MOD008 /* WebOrganization.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC060; };
+		MOD009 /* LimitExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC063; };
+		MOD010 /* LimitNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC064; };
 		UIA001 /* WebLoginController.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC061; };
 		UIA002 /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC062; };
 
@@ -27,6 +29,7 @@
 		SVC001 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC008; };
 		SVC002 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC009; };
 		SVC003 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC010; };
+		SVC004 /* LimitExtrasReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC065; };
 
 		/* Core Managers */
 		MGR001 /* UsageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC012; };
@@ -41,6 +44,7 @@
 		UIP002 /* UsageCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC019; };
 		UIP003 /* ProgressRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC020; };
 		UIP004 /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC021; };
+		UIP005 /* LimitExtrasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC066; };
 
 		/* UI Components */
 		UIC001 /* ColorTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC023; };
@@ -76,6 +80,7 @@
 		TST003 /* KeychainServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC003; };
 		TST004 /* UsageManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC004; };
 		TST010 /* UsageManagerFallbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC010; };
+		TST011 /* LimitExtrasTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC011; };
 
 		/* Test Mocks */
 		TST005 /* MockAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC005; };
@@ -129,6 +134,8 @@
 		SRC040 /* TokenUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenUsage.swift; sourceTree = "<group>"; };
 		SRC042 /* SubscriptionType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionType.swift; sourceTree = "<group>"; };
 		SRC060 /* WebOrganization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebOrganization.swift; sourceTree = "<group>"; };
+		SRC063 /* LimitExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitExtras.swift; sourceTree = "<group>"; };
+		SRC064 /* LimitNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitNotice.swift; sourceTree = "<group>"; };
 		SRC061 /* WebLoginController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebLoginController.swift; sourceTree = "<group>"; };
 		SRC062 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
 
@@ -136,6 +143,7 @@
 		SRC008 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
 		SRC009 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
 		SRC010 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		SRC065 /* LimitExtrasReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitExtrasReader.swift; sourceTree = "<group>"; };
 
 		/* Core Managers */
 		SRC012 /* UsageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageManager.swift; sourceTree = "<group>"; };
@@ -150,6 +158,7 @@
 		SRC019 /* UsageCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageCardView.swift; sourceTree = "<group>"; };
 		SRC020 /* ProgressRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRingView.swift; sourceTree = "<group>"; };
 		SRC021 /* ProgressBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBarView.swift; sourceTree = "<group>"; };
+		SRC066 /* LimitExtrasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitExtrasView.swift; sourceTree = "<group>"; };
 
 		/* UI Components */
 		SRC023 /* ColorTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorTheme.swift; sourceTree = "<group>"; };
@@ -185,6 +194,7 @@
 		TST_SRC003 /* KeychainServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainServiceTests.swift; sourceTree = "<group>"; };
 		TST_SRC004 /* UsageManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageManagerTests.swift; sourceTree = "<group>"; };
 		TST_SRC010 /* UsageManagerFallbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageManagerFallbackTests.swift; sourceTree = "<group>"; };
+		TST_SRC011 /* LimitExtrasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitExtrasTests.swift; sourceTree = "<group>"; };
 
 		/* Test Mocks */
 		TST_SRC005 /* MockAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAPIService.swift; sourceTree = "<group>"; };
@@ -303,6 +313,8 @@
 				SRC004 /* AppSettings.swift */,
 				SRC005 /* AppError.swift */,
 				SRC006 /* UsageData.swift */,
+				SRC063 /* LimitExtras.swift */,
+				SRC064 /* LimitNotice.swift */,
 				SRC007 /* Credentials.swift */,
 				SRC040 /* TokenUsage.swift */,
 				SRC042 /* SubscriptionType.swift */,
@@ -316,6 +328,7 @@
 				SRC008 /* APIService.swift */,
 				SRC009 /* KeychainService.swift */,
 				SRC010 /* NotificationService.swift */,
+				SRC065 /* LimitExtrasReader.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -364,6 +377,7 @@
 			children = (
 				SRC018 /* PopoverView.swift */,
 				SRC019 /* UsageCardView.swift */,
+				SRC066 /* LimitExtrasView.swift */,
 				SRC020 /* ProgressRingView.swift */,
 				SRC021 /* ProgressBarView.swift */,
 			);
@@ -440,6 +454,7 @@
 			children = (
 				TST_SRC001 /* APIServiceTests.swift */,
 				TST_SRC003 /* KeychainServiceTests.swift */,
+				TST_SRC011 /* LimitExtrasTests.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -605,11 +620,14 @@
 				MOD005 /* TokenUsage.swift in Sources */,
 				MOD007 /* SubscriptionType.swift in Sources */,
 				MOD008 /* WebOrganization.swift in Sources */,
+				MOD009 /* LimitExtras.swift in Sources */,
+				MOD010 /* LimitNotice.swift in Sources */,
 				UIA001 /* WebLoginController.swift in Sources */,
 				UIA002 /* ConnectView.swift in Sources */,
 				SVC001 /* APIService.swift in Sources */,
 				SVC002 /* KeychainService.swift in Sources */,
 				SVC003 /* NotificationService.swift in Sources */,
+				SVC004 /* LimitExtrasReader.swift in Sources */,
 				MGR001 /* UsageManager.swift in Sources */,
 				MGR002 /* PollingManager.swift in Sources */,
 				MGR003 /* CacheManager.swift in Sources */,
@@ -618,6 +636,7 @@
 				UIP002 /* UsageCardView.swift in Sources */,
 				UIP003 /* ProgressRingView.swift in Sources */,
 				UIP004 /* ProgressBarView.swift in Sources */,
+				UIP005 /* LimitExtrasView.swift in Sources */,
 				UIC001 /* ColorTheme.swift in Sources */,
 				UIC002 /* AnimatedNumber.swift in Sources */,
 				UIC003 /* PulseEffect.swift in Sources */,
@@ -643,6 +662,7 @@
 				TST003 /* KeychainServiceTests.swift in Sources */,
 				TST004 /* UsageManagerTests.swift in Sources */,
 				TST010 /* UsageManagerFallbackTests.swift in Sources */,
+				TST011 /* LimitExtrasTests.swift in Sources */,
 				TST005 /* MockAPIService.swift in Sources */,
 				TST006 /* MockKeychainService.swift in Sources */,
 				TST007 /* MockCacheManager.swift in Sources */,
@@ -811,7 +831,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.claudemeter.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -839,7 +859,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.claudemeter.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

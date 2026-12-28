@@ -81,7 +81,7 @@ ClaudeMeter는 다음 중 하나로 사용량을 읽습니다. 둘 다 설정되
 
 ## 개인정보 보호
 
-ClaudeMeter에는 분석 도구나 텔레메트리가 없습니다. Anthropic과만 통신하며, Claude Code 로그인으로는 `api.anthropic.com`, 예비 경로로는 `claude.ai`에 연결합니다. Claude Code 자격 증명은 읽기만 하고 바꾸지 않으며, claude.ai 세션은 키체인에 저장합니다.
+ClaudeMeter에는 분석 도구나 텔레메트리가 없습니다. Anthropic과만 통신하며, Claude Code 로그인으로는 `api.anthropic.com`, 예비 경로로는 `claude.ai`에 연결합니다. Claude Code 자격 증명과 Claude Code가 `~/.claude.json`에 저장하는 한도 초기화 및 일시적인 한도 변경 정보는 읽기만 하고 바꾸지 않으며, claude.ai 세션은 키체인에 저장합니다.
 
 ## 문제 해결
 

@@ -81,7 +81,7 @@ O ClaudeMeter lê seu uso por uma destas opções. Com as duas configuradas, ele
 
 ## Privacidade
 
-O ClaudeMeter não tem análises nem telemetria. Ele só se comunica com a Anthropic: `api.anthropic.com` com o seu login do Claude Code e `claude.ai` para a alternativa. Ele lê a credencial do Claude Code sem nunca alterá-la e guarda a sessão do claude.ai no seu Porta-Chaves.
+O ClaudeMeter não tem análises nem telemetria. Ele só se comunica com a Anthropic: `api.anthropic.com` com o seu login do Claude Code e `claude.ai` para a alternativa. Ele lê a credencial do Claude Code, e as redefinições e mudanças temporárias de limites que o Claude Code guarda em `~/.claude.json`, sem nunca alterá-las, e guarda a sessão do claude.ai no seu Porta-Chaves.
 
 ## Solução de problemas
 

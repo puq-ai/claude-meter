@@ -32,12 +32,22 @@ enum Constants {
         static let sessionCookieName = "sessionKey"
         static let webOrganizationsEndpoint = "/api/organizations"
         static let webLoginURL = "https://claude.ai/login"
+        /// The page a limit reset is spent on.
+        static let webUsageSettingsURL = "https://claude.ai/settings/usage"
         /// The login page is loaded in a WKWebView, where the CLI's User-Agent is exactly
         /// what trips bot detection. Usage requests keep `userAgent`.
         static let webLoginUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15"
         /// Requests to claude.ai identify as a browser; it is a web front end, not the API
         /// the CLI talks to, and its bot management rejects the CLI's User-Agent.
         static let webUserAgent = webLoginUserAgent
+    }
+
+    // MARK: - Claude Code State
+    enum ClaudeCode {
+        /// The CLI's state file in the home directory. Only ever read from.
+        static let stateFilename = ".claude.json"
+        /// UserDefaults key for the last answer about limit resets found in that file.
+        static let knownResetsKey = "com.claudemeter.knownResets"
     }
 
     // MARK: - Rate Limit Configuration

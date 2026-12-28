@@ -81,7 +81,7 @@ ClaudeMeter 通过以下任一方式读取用量。两者都已设置时，优�
 
 ## 隐私
 
-ClaudeMeter 没有任何分析统计或遥测。它只与 Anthropic 通信：使用 Claude Code 登录时访问 `api.anthropic.com`，备用方式访问 `claude.ai`。它只读取 Claude Code 凭据而从不修改，claude.ai 会话则保存在你的钥匙串中。
+ClaudeMeter 没有任何分析统计或遥测。它只与 Anthropic 通信：使用 Claude Code 登录时访问 `api.anthropic.com`，备用方式访问 `claude.ai`。它只读取 Claude Code 凭据，以及 Claude Code 保存在 `~/.claude.json` 中的限额重置和临时限额调整信息，从不修改它们，claude.ai 会话则保存在你的钥匙串中。
 
 ## 故障排除
 
