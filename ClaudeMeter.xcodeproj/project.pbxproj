@@ -20,6 +20,7 @@
 		MOD005 /* TokenUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC040; };
 		MOD007 /* SubscriptionType.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC042; };
 		MOD008 /* WebOrganization.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC060; };
+		MOD009 /* LimitExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC063; };
 		MOD010 /* LimitNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC064; };
 		UIA001 /* WebLoginController.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC061; };
 		UIA002 /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC062; };
@@ -130,6 +131,7 @@
 		SRC040 /* TokenUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenUsage.swift; sourceTree = "<group>"; };
 		SRC042 /* SubscriptionType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionType.swift; sourceTree = "<group>"; };
 		SRC060 /* WebOrganization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebOrganization.swift; sourceTree = "<group>"; };
+		SRC063 /* LimitExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitExtras.swift; sourceTree = "<group>"; };
 		SRC064 /* LimitNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitNotice.swift; sourceTree = "<group>"; };
 		SRC061 /* WebLoginController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebLoginController.swift; sourceTree = "<group>"; };
 		SRC062 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
@@ -305,6 +307,7 @@
 				SRC004 /* AppSettings.swift */,
 				SRC005 /* AppError.swift */,
 				SRC006 /* UsageData.swift */,
+				SRC063 /* LimitExtras.swift */,
 				SRC064 /* LimitNotice.swift */,
 				SRC007 /* Credentials.swift */,
 				SRC040 /* TokenUsage.swift */,
@@ -608,6 +611,7 @@
 				MOD005 /* TokenUsage.swift in Sources */,
 				MOD007 /* SubscriptionType.swift in Sources */,
 				MOD008 /* WebOrganization.swift in Sources */,
+				MOD009 /* LimitExtras.swift in Sources */,
 				MOD010 /* LimitNotice.swift in Sources */,
 				UIA001 /* WebLoginController.swift in Sources */,
 				UIA002 /* ConnectView.swift in Sources */,
