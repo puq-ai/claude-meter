@@ -147,6 +147,13 @@ struct PopoverView: View {
                     !$0.isScoped || appState.settings.showScopedLimits
                 }
 
+                // Above the limits: below them it would sit past the fold, with no scroll
+                // indicator to hint at it.
+                let extras = appState.currentLimitExtras
+                if !extras.isEmpty {
+                    LimitExtrasView(extras: extras)
+                }
+
                 if windows.isEmpty {
                     VStack(spacing: 8) {
                         Image(systemName: "questionmark.circle")
@@ -316,9 +323,16 @@ struct PopoverView: View {
                     .font(.caption2)
                 }
             } else if let lastUpdate = appState.lastUpdateTime {
-                Text("Updated \(lastUpdate.relativeDescription)")
-                    .font(.caption2)
-                    .foregroundColor(.secondary)
+                Group {
+                    if let checkedAt = appState.currentLimitExtras.outdatedResetsCheck() {
+                        Text("Updated \(lastUpdate.relativeDescription) · reset count \(checkedAt.relativeDescription)")
+                            .help("Open /usage in Claude Code to update the reset count.")
+                    } else {
+                        Text("Updated \(lastUpdate.relativeDescription)")
+                    }
+                }
+                .font(.caption2)
+                .foregroundColor(.secondary)
             }
 
             Spacer()

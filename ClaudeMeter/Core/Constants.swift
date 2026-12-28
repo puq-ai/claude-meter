@@ -32,6 +32,8 @@ enum Constants {
         static let sessionCookieName = "sessionKey"
         static let webOrganizationsEndpoint = "/api/organizations"
         static let webLoginURL = "https://claude.ai/login"
+        /// The page a limit reset is spent on.
+        static let webUsageSettingsURL = "https://claude.ai/settings/usage"
         /// The login page is loaded in a WKWebView, where the CLI's User-Agent is exactly
         /// what trips bot detection. Usage requests keep `userAgent`.
         static let webLoginUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15"
