@@ -79,6 +79,7 @@
 		TST003 /* KeychainServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC003; };
 		TST004 /* UsageManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC004; };
 		TST010 /* UsageManagerFallbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC010; };
+		TST011 /* LimitExtrasTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC011; };
 
 		/* Test Mocks */
 		TST005 /* MockAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = TST_SRC005; };
@@ -191,6 +192,7 @@
 		TST_SRC003 /* KeychainServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainServiceTests.swift; sourceTree = "<group>"; };
 		TST_SRC004 /* UsageManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageManagerTests.swift; sourceTree = "<group>"; };
 		TST_SRC010 /* UsageManagerFallbackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageManagerFallbackTests.swift; sourceTree = "<group>"; };
+		TST_SRC011 /* LimitExtrasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitExtrasTests.swift; sourceTree = "<group>"; };
 
 		/* Test Mocks */
 		TST_SRC005 /* MockAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAPIService.swift; sourceTree = "<group>"; };
@@ -449,6 +451,7 @@
 			children = (
 				TST_SRC001 /* APIServiceTests.swift */,
 				TST_SRC003 /* KeychainServiceTests.swift */,
+				TST_SRC011 /* LimitExtrasTests.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -655,6 +658,7 @@
 				TST003 /* KeychainServiceTests.swift in Sources */,
 				TST004 /* UsageManagerTests.swift in Sources */,
 				TST010 /* UsageManagerFallbackTests.swift in Sources */,
+				TST011 /* LimitExtrasTests.swift in Sources */,
 				TST005 /* MockAPIService.swift in Sources */,
 				TST006 /* MockKeychainService.swift in Sources */,
 				TST007 /* MockCacheManager.swift in Sources */,
