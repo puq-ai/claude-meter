@@ -81,7 +81,7 @@ ClaudeMeter kullanımınızı bunlardan biriyle okur. İkisi de kuruluysa önce 
 
 ## Gizlilik
 
-ClaudeMeter'da analitik ya da telemetri yoktur. Yalnızca Anthropic ile konuşur: Claude Code girişiyle `api.anthropic.com`, yedek yol için `claude.ai`. Claude Code kimlik bilgisini okur ama asla değiştirmez; claude.ai oturumunu Anahtar Zinciri'nde saklar.
+ClaudeMeter'da analitik ya da telemetri yoktur. Yalnızca Anthropic ile konuşur: Claude Code girişiyle `api.anthropic.com`, yedek yol için `claude.ai`. Claude Code kimlik bilgisini ve Claude Code'un `~/.claude.json` dosyasında sakladığı limit sıfırlama haklarıyla geçici limit değişikliklerini okur ama asla değiştirmez; claude.ai oturumunu Anahtar Zinciri'nde saklar.
 
 ## Sorun giderme
 

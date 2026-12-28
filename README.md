@@ -81,7 +81,7 @@ ClaudeMeter reads your usage through either of these. With both set up, it uses 
 
 ## Privacy
 
-ClaudeMeter has no analytics or telemetry. It only talks to Anthropic: `api.anthropic.com` with your Claude Code sign-in, and `claude.ai` for the fallback. It reads the Claude Code credential without ever changing it, and keeps a claude.ai session in your Keychain.
+ClaudeMeter has no analytics or telemetry. It only talks to Anthropic: `api.anthropic.com` with your Claude Code sign-in, and `claude.ai` for the fallback. It reads the Claude Code credential, and the limit resets and temporary limit changes Claude Code stores in `~/.claude.json`, without ever changing them, and keeps a claude.ai session in your Keychain.
 
 ## Troubleshooting
 

@@ -81,7 +81,7 @@ ClaudeMeter lit votre utilisation par l’un de ces moyens. Si les deux sont con
 
 ## Confidentialité
 
-ClaudeMeter n’a ni analyse ni télémétrie. Il ne communique qu’avec Anthropic : `api.anthropic.com` avec votre connexion Claude Code, et `claude.ai` pour le repli. Il lit l’identifiant Claude Code sans jamais le modifier et conserve une session claude.ai dans votre trousseau.
+ClaudeMeter n’a ni analyse ni télémétrie. Il ne communique qu’avec Anthropic : `api.anthropic.com` avec votre connexion Claude Code, et `claude.ai` pour le repli. Il lit l’identifiant Claude Code, ainsi que les réinitialisations et les changements temporaires de limites que Claude Code enregistre dans `~/.claude.json`, sans jamais les modifier, et conserve une session claude.ai dans votre trousseau.
 
 ## Dépannage
 

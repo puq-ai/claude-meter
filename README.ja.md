@@ -81,7 +81,7 @@ ClaudeMeter は次のいずれかで使用量を読み取ります。両方を�
 
 ## プライバシー
 
-ClaudeMeter に解析やテレメトリはありません。通信先は Anthropic だけです。Claude Code のサインインでは `api.anthropic.com`、予備では `claude.ai` に接続します。Claude Code の認証情報は読み取るだけで変更せず、claude.ai のセッションはキーチェーンに保存します。
+ClaudeMeter に解析やテレメトリはありません。通信先は Anthropic だけです。Claude Code のサインインでは `api.anthropic.com`、予備では `claude.ai` に接続します。Claude Code の認証情報と、Claude Code が `~/.claude.json` に保存する上限リセットや一時的な上限変更の情報は読み取るだけで変更せず、claude.ai のセッションはキーチェーンに保存します。
 
 ## トラブルシューティング
 
