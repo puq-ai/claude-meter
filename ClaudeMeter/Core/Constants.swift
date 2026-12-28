@@ -40,6 +40,14 @@ enum Constants {
         static let webUserAgent = webLoginUserAgent
     }
 
+    // MARK: - Claude Code State
+    enum ClaudeCode {
+        /// The CLI's state file in the home directory. Only ever read from.
+        static let stateFilename = ".claude.json"
+        /// UserDefaults key for the last answer about limit resets found in that file.
+        static let knownResetsKey = "com.claudemeter.knownResets"
+    }
+
     // MARK: - Rate Limit Configuration
     enum RateLimit {
         static let minimumRequestInterval: TimeInterval = 15
