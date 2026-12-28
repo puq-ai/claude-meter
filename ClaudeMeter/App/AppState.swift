@@ -19,6 +19,8 @@ class AppState: ObservableObject {
     @Published var error: Error?
     @Published var authState: AuthState = .unknown
     @Published var dataSource: DataSource?
+    /// What Claude Code knows about the plan; views show `currentLimitExtras`.
+    @Published private var limitExtras = LimitExtras()
 
 
 
@@ -53,18 +55,21 @@ class AppState: ObservableObject {
     let pollingManager: PollingManager
     private let keychainService: KeychainServiceProtocol
     private let apiService: APIServiceProtocol
+    private let limitExtrasReader: LimitExtrasReader
 
     private var cancellables = Set<AnyCancellable>()
 
     init(
         keychainService: KeychainServiceProtocol = KeychainService(),
-        apiService: APIServiceProtocol = APIService()
+        apiService: APIServiceProtocol = APIService(),
+        limitExtrasReader: LimitExtrasReader = LimitExtrasReader()
     ) {
         // PHASE 1: Sync, fast initialization
         self.usageManager = UsageManager(apiService: apiService, keychainService: keychainService)
         self.pollingManager = PollingManager()
         self.keychainService = keychainService
         self.apiService = apiService
+        self.limitExtrasReader = limitExtrasReader
 
         // Load settings from UserDefaults
         self.settings = AppSettings.load()
@@ -247,6 +252,17 @@ class AppState: ObservableObject {
         }
     }
 
+    // MARK: - Limit Extras
+
+    /// The extras that apply right now to the account on screen. They are about the organization
+    /// Claude Code is signed in to, which the claude.ai fallback need not share.
+    var currentLimitExtras: LimitExtras {
+        guard dataSource != .webFallback || limitExtras.organizationId == settings.webOrganizationId else {
+            return LimitExtras()
+        }
+        return limitExtras.current()
+    }
+
     // MARK: - Data Refresh
 
     /// An explicit refresh: a user action, a sign-in, new credentials, a limit reset,
@@ -266,6 +282,8 @@ class AppState: ObservableObject {
     /// Timer ticks come here directly, having passed `canMakeRequest` with request spacing.
     private func performRefresh(explicit: Bool) async {
         guard pollingManager.beginFetch() else { return }
+        let extras = await limitExtrasReader.read()
+        if extras != limitExtras { limitExtras = extras }
         await usageManager.fetchUsage(reloadCredentials: explicit)
         recordFetchOutcome()
         pollingManager.endFetch()
