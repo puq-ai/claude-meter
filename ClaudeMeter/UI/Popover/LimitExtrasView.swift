@@ -9,8 +9,7 @@
 import SwiftUI
 
 /// What the plan has on top of its regular limits right now: resets left to spend, and temporary
-/// changes to the limits. Plain text like the rest of the popover, whose translucent background
-/// turns any filled shape muddy.
+/// changes to the limits. On a softly tinted card, which sets them apart from the limits below.
 struct LimitExtrasView: View {
     let extras: LimitExtras
 
@@ -31,8 +30,10 @@ struct LimitExtrasView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 16)
-        .padding(.top, 6)
+        // The limit cards' own inset, so the text starts and ends on the same lines as theirs.
+        .padding(.horizontal)
+        .padding(.vertical, 10)
+        .background(ColorTheme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
     }
 
     private func item(for reset: ResetGrant) -> LimitExtraItem {

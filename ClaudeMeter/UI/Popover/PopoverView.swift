@@ -138,7 +138,9 @@ struct PopoverView: View {
     // MARK: - Usage Content
 
     private func usageContentView(data: UsageData) -> some View {
-        ScrollView {
+        let extras = appState.currentLimitExtras
+
+        return ScrollView {
             VStack(spacing: 12) {
                 let windows = data.displayWindows
                 // Scoped limits (per model or surface) are hideable; the overall windows
@@ -149,9 +151,11 @@ struct PopoverView: View {
 
                 // Above the limits: below them it would sit past the fold, with no scroll
                 // indicator to hint at it.
-                let extras = appState.currentLimitExtras
                 if !extras.isEmpty {
                     LimitExtrasView(extras: extras)
+                        // Reaches into the first limit's own inset, so the gap below the card
+                        // looks the same as the one above it.
+                        .padding(.bottom, -22)
                 }
 
                 if windows.isEmpty {
@@ -207,7 +211,8 @@ struct PopoverView: View {
                 }
             }
             .padding(.horizontal, contentPadding)
-            .padding(.vertical, 8)
+            .padding(.top, extras.isEmpty ? 8 : 4)
+            .padding(.bottom, 8)
         }
         .scrollIndicators(.never)
     }
